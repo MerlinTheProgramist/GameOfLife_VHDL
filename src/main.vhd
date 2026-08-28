@@ -18,8 +18,11 @@ entity main is
     O_tmds_data_n: out std_logic_vector(2 downto 0)
   );
   -- generics
-  constant WIDTH : natural := 1280;
-  constant HEIGHT : natural := 720;
+  constant SCREEN_WIDTH : natural := 1280;
+  constant SCREEN_HEIGHT : natural := 720;
+  constant SCALE : natural := 3;
+  constant WIDTH : natural := SCREEN_WIDTH/8;
+  constant HEIGHT : natural := SCREEN_HEIGHT/8;
 
   -- ports
   signal clk: std_logic:='0';
@@ -119,6 +122,9 @@ begin
   end process; 
 
   u_hdmi: entity work.hdmi
+  generic map(
+    out_scale => SCALE
+  )
   port map(
     I_pxl_clk   => pix_clk,
     I_rst_n     => hdmi4_rst_n,
@@ -128,11 +134,11 @@ begin
     I_h_total   => to_unsigned(1650, 12),
     I_h_sync    => to_unsigned(40, 12),
     I_h_bporch  => to_unsigned(220, 12),
-    I_h_res     => to_unsigned(WIDTH, 12),
+    I_h_res     => to_unsigned(SCREEN_WIDTH, 12),
     I_v_total   => to_unsigned(750, 12),
     I_v_sync    => to_unsigned(5, 12),
     I_v_bporch  => to_unsigned(20, 12),
-    I_v_res     => to_unsigned(HEIGHT, 12),
+    I_v_res     => to_unsigned(SCREEN_HEIGHT, 12),
     I_hs_pol    => '1',
     I_vs_pol    => '1',
     I_buffer    => output_world,

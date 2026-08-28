@@ -7,6 +7,9 @@ use ieee.numeric_std.all;
 -- use IEEE.STD_LOGIC_UNSIGNED.ALL;
 
 entity hdmi is
+generic(
+  out_scale : in integer
+);
 port(
 I_pxl_clk  : in std_logic;--pixel clock
 I_rst_n    : in std_logic;--low active 
@@ -169,11 +172,12 @@ begin
   
 
   -- buffer reader
+  
   process(I_pxl_clk, I_rst_n) begin
     if not I_rst_n then
       Data <= BLACK;
     elsif rising_edge(I_pxl_clk) then
-      with I_buffer(to_integer(De_vcnt))(to_integer(De_hcnt)) select Data <=
+      with I_buffer(to_integer(De_vcnt(11 downto out_scale)))(to_integer(De_hcnt(11 downto out_scale))) select Data <=
         RED when '1',
         BLACK when others;
     end if;
