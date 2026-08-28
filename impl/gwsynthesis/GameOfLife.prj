@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gowin-synthesis-project>
+<Project>
+    <Version>beta</Version>
+    <Device id="GW2AR-18C" package="QFN88" speed="8" partNumber="GW2AR-LV18QN88C8/I7"/>
+    <FileList>
+        <File path="/home/merlin/Projects/FPGA/gameOfLife/GameOfLife/src/hdmi.vhd" type="vhdl"/>
+        <File path="/home/merlin/Projects/FPGA/gameOfLife/GameOfLife/src/main.vhd" type="vhdl"/>
+        <File path="/home/merlin/Projects/FPGA/gameOfLife/GameOfLife/src/world.vhd" type="vhdl"/>
+    </FileList>
+    <OptionList>
+        <Option type="disable_insert_pad" value="0"/>
+        <Option type="global_freq" value="100.000"/>
+        <Option type="looplimit" value="2000"/>
+        <Option type="output_file" value="/home/merlin/Projects/FPGA/gameOfLife/GameOfLife/impl/gwsynthesis/GameOfLife.vg"/>
+        <Option type="print_all_synthesis_warning" value="0"/>
+        <Option type="ram_rw_check" value="0"/>
+        <Option type="top_module" value="main"/>
+        <Option type="vcc" value="1.0"/>
+        <Option type="verilog_language" value="sysv-2017"/>
+        <Option type="vhdl_language" value="vhdl-2019"/>
+    </OptionList>
+</Project>
